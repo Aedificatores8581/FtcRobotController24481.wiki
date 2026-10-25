@@ -1,3 +1,14 @@
+# FTC Robot Code Wiki
+
+## Start here
+
+* [Code Structure](Code-Structure): how our code is organized and where to add yours
+
+## Guides
+
+* [Debugging, Logging, Telemetry Setup](Debugging,-Logging,-Telemetry-Setup)
+* [FTC Dashboard Setup](FTC-Dashboard-Setup)
+
 #### References
 
 * [GoBilda Odometry Sensor Guide](https://www.gobilda.com/content/user_manuals/3110-0002-0001%20User%20Guide.pdf)
