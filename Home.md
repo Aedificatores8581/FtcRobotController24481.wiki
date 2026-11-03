@@ -6,6 +6,7 @@
 
 ## Guides
 
+* [TeleOp Controller Layout](TeleOp-Controller-Layout): which buttons do what on the gamepad
 * [Debugging, Logging, Telemetry Setup](Debugging,-Logging,-Telemetry-Setup)
 * [FTC Dashboard Setup](FTC-Dashboard-Setup)
 
