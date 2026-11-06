@@ -24,6 +24,12 @@ controls later (e.g. a dedicated operator for launcher/intake), update this page
 |---|---|
 | Right bumper (press) | Toggle the intake motor on/off |
 
+## Vision / aiming
+
+| Control | Does |
+|---|---|
+| Dpad left / right (hold) | Nudge the Limelight aim servo (pans/tilts the camera, separate from the drivetrain) |
+
 ## Telemetry
 
 "Hive tipped" shows on the Driver Station / Dashboard - true when a Blue Audience
@@ -32,7 +38,7 @@ AprilTag is in view of the Limelight (see [Code Structure](Code-Structure) for h
 
 ## Not wired up yet
 
-* Aiming controls - button mapping not decided
+* Turn-the-robot-to-the-target aiming (`AimController`) - button mapping not decided
 * Gamepad 2 - everything is still on gamepad 1
 
 ## Where this lives in code

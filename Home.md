@@ -7,6 +7,7 @@
 ## Guides
 
 * [TeleOp Controller Layout](TeleOp-Controller-Layout): which buttons do what on the gamepad
+* [Autonomous Strategy](Autonomous-Strategy): the hive-tip-and-retry plan for all four starting spots
 * [Debugging, Logging, Telemetry Setup](Debugging,-Logging,-Telemetry-Setup)
 * [FTC Dashboard Setup](FTC-Dashboard-Setup)
 
