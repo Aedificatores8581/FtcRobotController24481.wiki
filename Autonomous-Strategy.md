@@ -5,6 +5,9 @@ land, then leave/park for the rest of the points. Auto is only 30 seconds.
 
 ## Starting hive state (needs a final check against the manual)
 
+> The opmodes below now watch the tags on their own side (see the table in "The four opmodes"),
+> not only the cell listed here as starting up. Update this table if that turns out to be wrong.
+
 Per the team's own look at the field, at the start of a match:
 
 | Alliance | Cell | Starts... |
@@ -20,32 +23,35 @@ Per the team's own look at the field, at the start of a match:
 
 ## The routine (same shape for every starting position)
 
-1. Look for the AprilTag cluster on the cell that should start up (see table above).
-2. Tag in sight -> shoot our 4 preloaded POLLEN at it.
-   * The up-facing cell already has 3 NECTAR pre-staged in it (not pollen - different
-     element, but it counts toward the same tip). Our 4 plus those 3 should be enough.
-3. Wait a couple seconds, then look again.
-   * Tag no longer seen -> it tipped.
-   * Tag still seen -> it didn't tip. Turn 90 degrees, drive forward 30 in with the
-     intake on to pick up more pollen, drive back 30 in, turn back, find the tag
-     again, and try shooting whatever we picked up.
-4. Leave/park with whatever time is left.
+1. Drive out 20 in and look for the AprilTag cluster on our own side's hive (see table below).
+   The flywheel is already spinning, it starts at the beginning of auto.
+2. Tag in sight -> back up 19 in, turn on the intake and shoot 3 pieces at it.
+   * Before every shot the robot waits until the flywheel is back up to speed
+     (`LauncherConfig.TARGET_VEL`, in ticks/sec) and has stayed there for 0.1 s.
+     If it never gets there it fires after 2 s anyway ("TIMED OUT" shows in telemetry).
+3. No tag after 8 s -> back up 8 in and skip the shooting.
+4. Leave/park with the time left. Auto stops at exactly 30 seconds.
 
-Only the tag range and the turn direction change between positions - the shape of
-the routine is the same for all four.
+**Not built yet:** the retry (turn 90, drive out 30 in with the intake on, come back,
+look again, shoot more). Also the Limelight tilt servo (`Vision.setTilt()`) is wired up
+but nothing uses it yet.
 
 ## The four opmodes
 
-| OpMode | Alliance | Start position | Tag range to watch |
-|---|---|---|---|
-| `AutoRedClose` (built) | Red | Close | `TAG_RED_AUDIENCE_MIN/MAX` |
-| `AutoRedFar` (not built yet) | Red | Far | `TAG_RED_AUDIENCE_MIN/MAX` - same hive, same up-cell, only the drive path differs |
-| `AutoBlueFar` (built) | Blue | Far | `TAG_BLUE_SCORING_MIN/MAX` |
-| `AutoBlueClose` (not built yet) | Blue | Close | `TAG_BLUE_SCORING_MIN/MAX` - same hive, same up-cell, only the drive path differs |
+Each opmode watches the tags on its **own** side of the field.
 
-Both robots on the same alliance watch the same cell, since a hive only has one
-cell up at a time. Close vs. Far only changes how each robot drives to get there,
-and which way "90 degrees" points for the retry.
+| OpMode | Alliance | Side | Tags watched | Park path | Status |
+|---|---|---|---|---|---|
+| `BlueScoring` | Blue | Scoring | `TAG_BLUE_SCORING` 42-45 | left, up, left into the loading zone | **Tested** |
+| `RedScoring` | Red | Scoring | `TAG_RED_SCORING` 30-33 | mirror of BlueScoring (right, up, right) | Not tested |
+| `BlueAudience` | Blue | Audience | `TAG_BLUE_AUDIENCE` 38-41 | 24 in, turn right 90, 41 in | Not tested, path is a guess |
+| `RedAudience` | Red | Audience | `TAG_RED_AUDIENCE` 34-37 | 24 in, turn left 90, 41 in | Not tested, path is a guess |
+
+Red is the left side of the field and Blue is the right, so the Red paths are the Blue
+paths with the turns flipped.
+
+The code lives in `TeamCode/.../opmodes/auto/`. `AutoBase` holds the shared steps
+(`shootAtHive`, `shoot`, `waitForHiveTag`); each opmode only picks its tags and its park path.
 
 ## Before this goes in a real match
 
